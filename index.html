@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureVault</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>SecureVault</h1>
+    <p>Lock a file with a password, open it again, or check that nobody changed it.</p>
+  </header>
+  <main>
+    <form id="form">
+      <fieldset>
+        <legend>What do you want to do?</legend>
+        <label><input type="radio" name="action" value="encrypt" checked> Encrypt</label>
+        <label><input type="radio" name="action" value="decrypt"> Decrypt</label>
+        <label><input type="radio" name="action" value="verify"> Verify</label>
+      </fieldset>
+      <label for="file">File (up to 16 MB)</label>
+      <input id="file" name="file" type="file" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="off">
+      <p class="hint" id="hint"></p>
+      <button id="go">Encrypt file</button>
+      <p id="message" role="status"></p>
+    </form>
+    <section>
+      <h2>Activity history</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Time (UTC)</th><th>Action</th><th>File</th><th>Result</th></tr></thead>
+          <tbody id="history"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
